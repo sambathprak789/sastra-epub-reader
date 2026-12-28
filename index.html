@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>សាស្ត្រា អាន EPUB</title>
-<meta name="claude:search" content="An EPUB ebook reader with a Khmer interface. A person opens .epub files from their device, keeps them on a bookshelf, and reads in pages or by scrolling, with contents, search, bookmarks, colour highlights with notes, full-screen pictures with pinch zoom, font size, line spacing paper colours and page turns that follow the finger. Covers lift off the shelf and open. A crimson krama-check band sits above a white shelf of book covers. Also known as an e-reader, ebook app or epub viewer.">
+<meta name="claude:search" content="An EPUB ebook reader with a Khmer interface. A person opens .epub files from their device, keeps them on a bookshelf, and reads in pages or by scrolling, with contents, search, bookmarks, colour highlights with notes that carry over to a new edition or a backup file, full-screen pictures with pinch zoom, font size, line spacing paper colours and page turns that follow the finger. Covers lift off the shelf and open. A crimson krama-check band sits above a white shelf of book covers. Also known as an e-reader, ebook app or epub viewer.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Kantumruy+Pro:wght@400;600;700&family=Moul&family=Noto+Serif+Khmer:wght@400;700&display=swap">
 <style>
@@ -61,7 +61,11 @@ button{transition:background-color .15s,transform .12s}button:active:not(:disabl
 
 <style>
 .books{max-width:1240px;margin:auto;padding:30px max(5vw,16px) 60px}
-.books h2{font-size:22px;font-weight:700;margin-bottom:18px}
+.books h2{font-size:22px;font-weight:700}
+.top{position:relative;display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}.top>button:hover,.top>button[aria-expanded=true]{background:var(--lift)}
+#menu{position:absolute;z-index:5;top:48px;right:0;width:min(330px,100%);background:var(--bg);border:1px solid var(--line);border-radius:14px;box-shadow:0 16px 44px #0004;padding:8px;transform-origin:100% 0;animation:pop .18s cubic-bezier(.2,1.1,.4,1)}
+#menu button{display:flex;align-items:center;gap:12px;width:100%;padding:8px 12px;text-align:start}#menu button:hover{background:var(--lift)}#menu svg{margin:0;flex:none}
+#menu p{font-size:14px;line-height:1.7;color:var(--soft);padding:8px 12px 6px;border-top:1px solid var(--line);margin-top:6px}
 #grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(138px,1fr));gap:28px 22px;list-style:none;margin:0;padding:0}
 #grid li{display:flex;flex-direction:column}
 .bk{padding:0;display:block;width:100%;text-align:start;border-radius:3px 8px 8px 3px}
@@ -86,14 +90,25 @@ button{transition:background-color .15s,transform .12s}button:active:not(:disabl
 .cv span{position:absolute;inset:12px 12px 12px 20px;border:2px solid #ffffff80;padding:12px 8px;display:flex;align-items:center;justify-content:center;text-align:center;font-weight:700;line-height:1.7;overflow:hidden;overflow-wrap:anywhere}
 .nm{font-weight:600;line-height:1.55;margin-top:14px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere}
 .by{font-size:14px;color:var(--soft);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.ft{display:flex;align-items:center;justify-content:space-between;font-size:14px;color:var(--soft);margin-top:auto}
+.ft{display:flex;align-items:center;justify-content:space-between;font-size:14px;color:var(--soft);margin-top:auto;min-height:44px}.ft span{flex:1}.ft button{min-width:36px;padding:0}.ft svg{width:19px}
 .ft button{color:var(--soft)}.ft button:hover{color:var(--mark)}
 #drop{position:fixed;inset:0;z-index:30;background:#6f0d20f0;color:#fff;display:grid;place-items:center;font-size:26px;font-weight:700;text-align:center;padding:24px}
 #toast{position:fixed;z-index:40;left:50%;bottom:84px;transform:translateX(-50%);background:#260d13;color:#fff;border:1px solid #ffffff40;border-radius:10px;padding:8px 18px;display:flex;gap:12px;align-items:center;width:max-content;max-width:calc(100% - 32px)}
 #toast button{color:var(--gold);font-weight:700;flex:none}
+#ask{position:fixed;inset:0;z-index:35;background:#1a060bb8;display:grid;place-items:center;padding:16px;overflow:auto;animation:fade .18s}
+#ask>div{background:var(--bg);color:var(--ink);border-radius:16px;padding:22px 22px 18px;width:min(460px,100%);box-shadow:0 20px 60px #0007;animation:rise .3s cubic-bezier(.2,.8,.2,1)}
+#ask h2{font-size:21px;line-height:1.55;margin-bottom:8px;overflow-wrap:anywhere}#ask p{margin-bottom:8px;overflow-wrap:anywhere}
+#ask ul{list-style:none;margin:12px 0;padding:0}#ask li{display:flex;align-items:baseline;gap:12px;border-top:1px solid var(--line);padding:7px 0}#ask li b{font-size:24px;line-height:1.3;min-width:2em;color:var(--mark)}
+#ask-b{display:grid;gap:8px;margin-top:16px}#ask-b button{border:2px solid var(--line);padding:6px 16px}#ask-b .main{justify-content:center;font-size:16px;border-color:var(--gold);min-height:48px}
 </style>
 <section class="books">
-  <h2>ធ្នើសៀវភៅ</h2>
+  <div class="top"><h2>ធ្នើសៀវភៅ</h2><button id="menu-btn" aria-label="ជម្រើសផ្សេងទៀត" title="ជម្រើសផ្សេងទៀត" aria-haspopup="true" aria-expanded="false" aria-controls="menu"><svg class="i" viewBox="0 0 24 24" style="stroke-width:3.5"><path d="M5 12h.01M12 12h.01M19 12h.01"/></svg></button>
+    <div id="menu" hidden>
+      <button id="keep-btn"><svg class="i" viewBox="0 0 24 24"><path d="M12 4v11M7.500 10.500L12 15l4.500-4.500M4 19h16"/></svg>បម្រុងចំណាំទាំងអស់</button>
+      <button id="load-btn"><svg class="i" viewBox="0 0 24 24"><path d="M12 15V4M7.500 8.500L12 4l4.500 4.500M4 19h16"/></svg>ស្តារចំណាំពីឯកសារ</button>
+      <p>ចំណាំរក្សាទុកដោយស្វ័យប្រវត្តិ។ ប្រើឯកសារបម្រុងពេលប្តូរឧបករណ៍ ឬមុនលុបទិន្នន័យ browser។</p>
+    </div></div>
+  <input type="file" id="load-file" accept=".json,application/json,text/plain" hidden><input type="file" id="new-file" accept=".epub,application/epub+zip" hidden>
   <ul id="grid"></ul>
 </section>
 </main>
@@ -169,6 +184,8 @@ body.fing{user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}b
 #note{position:absolute;z-index:6;top:10px;left:50%;translate:-50% 0;width:min(480px,calc(100% - 20px));max-height:calc(100% - 20px);overflow:auto;background:var(--p);color:var(--t);border:1px solid var(--r);border-radius:14px;box-shadow:0 14px 50px #0006;padding:14px 16px 10px;animation:pop .24s cubic-bezier(.2,1.1,.4,1)}
 #note header{display:flex;min-height:44px;align-items:center;justify-content:space-between;margin:-8px -8px 4px 0}#note-h{font-size:17px}
 #note[data-mode=view] .ed,#note:not([data-mode=view]) .vw{display:none}
+#note-w{font-size:15px;border-inline-start:4px solid var(--gold);padding:2px 0 2px 10px;margin-bottom:8px;overflow-wrap:anywhere}#note-w button{display:block;color:var(--a);font-weight:700;padding:0}
+.ls .flag{display:inline-block;background:var(--gold);color:#260d13;border-radius:5px;padding:0 8px;font-size:13px;font-weight:700}
 #note-v{white-space:pre-wrap;overflow-wrap:anywhere;font-size:17px;padding:2px 2px 6px}#note-v.none{opacity:.65;font-size:15px}
 #note blockquote{margin:0 0 10px;padding:4px 10px;background:color-mix(in srgb,var(--c) 34%,var(--p));border-radius:6px;max-height:6.6em;overflow:auto;font-size:15px;overflow-wrap:anywhere}
 #note-t{display:block;width:100%;min-height:104px;resize:vertical;font:inherit;padding:8px 12px;border:2px solid var(--r);border-radius:8px;background:var(--p);color:var(--t)}
@@ -177,7 +194,7 @@ body.fing{user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}b
 .tabs{display:flex;gap:6px;margin-bottom:10px}.tabs button{flex:1;border:2px solid var(--r)}.tabs [aria-selected=true]{border-color:var(--a);color:var(--a);font-weight:700}
 .ls .nt{border-inline-start:6px solid var(--c);padding-inline-start:12px}.ls .nt em{display:block;font-style:normal;font-weight:600}
 .ls .nt q{quotes:none;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
-#copy-all{border:2px solid var(--r);padding:0 16px;margin-top:12px}
+#copy-all,#keep-one{border:2px solid var(--r);padding:0 16px;margin-top:12px}
 #shot{position:fixed;inset:0;z-index:25;color:#fff;touch-action:none;overflow:hidden;user-select:none;-webkit-user-select:none;cursor:grab}
 #shot-bg{position:absolute;inset:0;background:#0b0708}
 #shot-i{position:absolute;left:50%;top:50%;max-width:none;background:#fff;transform-origin:50% 50%}
@@ -206,6 +223,7 @@ body.fing{user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}b
       <header><b id="note-h"></b><button id="note-x" class="vw" aria-label="បិទ"><svg class="i" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></header>
       <blockquote id="note-q"></blockquote>
       <p id="note-v" class="vw"></p>
+      <div id="note-w" class="vw"><span id="note-ws"></span><button id="note-wb">ត្រឹមត្រូវហើយ</button></div>
       <textarea id="note-t" class="ed" placeholder="សរសេរចំណាំរបស់អ្នក" aria-label="ចំណាំរបស់អ្នក"></textarea>
       <div class="row vw"><button id="note-edit" class="ok"></button><span style="flex:1"></span><button id="note-copy">ចម្លង</button><button id="note-del">លុប</button></div>
       <div class="row ed"><button class="dot" data-c="y" aria-label="ពណ៌លឿង" title="ពណ៌លឿង"></button><button class="dot" data-c="g" aria-label="ពណ៌បៃតង" title="ពណ៌បៃតង"></button><button class="dot" data-c="b" aria-label="ពណ៌ខៀវ" title="ពណ៌ខៀវ"></button><button class="dot" data-c="p" aria-label="ពណ៌ផ្កាឈូក" title="ពណ៌ផ្កាឈូក"></button><span class="gap"></span><button id="note-no">បោះបង់</button><button id="note-ok" class="ok">រួចរាល់</button></div>
@@ -225,7 +243,8 @@ body.fing{user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}b
       <div id="w-notes" hidden>
         <h3 class="sub">អត្ថបទដែលបានកត់</h3><ul class="ls" id="notes"></ul>
         <p id="no-notes">ចុចឲ្យជាប់លើអក្សរក្នុងទំព័រ ដើម្បីជ្រើស រួចគូសពណ៌ ឬសរសេរចំណាំ។</p>
-        <button id="copy-all">ចម្លងចំណាំទាំងអស់</button>
+        <div id="w-lost" hidden><h3 class="sub">រកកន្លែងមិនឃើញក្នុងកំណែថ្មី</h3><ul class="ls" id="lost"></ul></div>
+        <button id="copy-all">ចម្លងចំណាំទាំងអស់</button> <button id="keep-one">បម្រុងជាឯកសារ</button>
         <h3 class="sub">ទំព័រដែលបានចំណាំ</h3><ul class="ls" id="marks"></ul>
         <p id="no-marks">ចុចរូបចំណាំខាងលើ ដើម្បីរក្សាទំព័រ។</p>
       </div>
@@ -243,6 +262,7 @@ body.fing{user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}b
   <div id="shot-bg"></div><img id="shot-i" alt="" draggable="false"><div id="shot-c"></div>
   <div id="shot-x"><button id="shot-out" aria-label="បង្រួម"><svg class="i" viewBox="0 0 24 24"><path d="M5 12h14"/></svg></button><button id="shot-in" aria-label="ពង្រីក"><svg class="i" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button><button id="shot-off" aria-label="បិទរូបភាព"><svg class="i" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
 </div>
+<div id="ask" role="dialog" aria-modal="true" aria-labelledby="ask-h" hidden><div><h2 id="ask-h"></h2><div id="ask-t"></div><div id="ask-b"></div></div></div>
 <div id="drop" hidden>ទម្លាក់ឯកសារ EPUB នៅទីនេះ</div>
 <div id="toast" role="status" hidden><span id="toast-t"></span><button id="toast-b" hidden></button></div>
 
@@ -281,7 +301,8 @@ async function tx(name,mode,fn){
   return new Promise((ok,no)=>{const t=db.transaction(name,mode),q=fn(t.objectStore(name));t.oncomplete=()=>ok(q.result);t.onerror=t.onabort=()=>no(t.error)});
 }
 async function loadBooks(){try{for(const b of await tx('books','readonly',s=>s.getAll()))mem.books.set(b.id,b)}catch{}}
-async function saveBook(b){mem.books.set(b.id,b);try{await tx('books','readwrite',s=>s.put(b))}catch{}}
+let warned=false;
+async function saveBook(b){mem.books.set(b.id,b);try{await tx('books','readwrite',s=>s.put(b));return true}catch{if(!warned&&b.notes?.length){warned=true;toast('Browser មិនអាចរក្សាចំណាំទុកបានទេ។ សូមបម្រុងវាជាឯកសារពីម៉ឺនុយ ⋯ លើធ្នើ។')}return false}}
 async function saveFile(id,buf){try{await tx('files','readwrite',s=>s.put(buf,id));return true}catch{mem.files.set(id,buf);return false}}
 async function getFile(id){return mem.files.get(id)||tx('files','readonly',s=>s.get(id))}
 async function dropBook(id){mem.books.delete(id);mem.files.delete(id);try{await tx('books','readwrite',s=>s.delete(id));await tx('files','readwrite',s=>s.delete(id))}catch{}}
@@ -350,7 +371,7 @@ async function parseEpub(files){
   }
   if(!toc.length)spine.forEach((_,s)=>toc.push({label:'ផ្នែកទី '+kh(s+1),s,frag:'',d:0}));
   const sizes=spine.map(p=>Math.max(1,files.get(p).size)),cum=[0];sizes.forEach((z,i)=>cum.push(cum[i]+z));
-  return{urls:new Map,css:new Map,faces:[],files,text,spine,at,toc,sizes,cum,types:new Map(all.map(i=>[i.path,i.type])),cover:cover?.path,title:one('title')||'គ្មានចំណងជើង',author:tags(opf,'creator').map(c=>c.textContent.trim()).filter(Boolean).join(', '),lang:one('language')};
+  return{urls:new Map,css:new Map,faces:[],files,text,spine,at,toc,sizes,cum,types:new Map(all.map(i=>[i.path,i.type])),cover:cover?.path,uid:tags(opf,'identifier').find(i=>i.getAttribute('id')===opf.documentElement.getAttribute('unique-identifier'))?.textContent.trim()||'',title:one('title')||'គ្មានចំណងជើង',author:tags(opf,'creator').map(c=>c.textContent.trim()).filter(Boolean).join(', '),lang:one('language')};
 }
 function page(t){ // chapters are XHTML, but many books break its rules
   let d=new DOMParser().parseFromString(t,'application/xhtml+xml');
@@ -411,7 +432,8 @@ function shelf(enter){
   $('grid').replaceChildren(...list.map((b,i)=>{
     const go=el('button',{className:'bk',onclick:e=>openBook(b.id,e.currentTarget.querySelector('.cv'))},cover(b),el('span',{className:'nm',textContent:b.title}));
     const del=el('button',{innerHTML:trash,title:'លុបចេញពីធ្នើ',onclick:()=>removeBook(b)});del.setAttribute('aria-label',`លុប ${b.title}`);
-    const li=el('li',{},go,el('span',{className:'by',textContent:b.author||''}),el('div',{className:'ft'},el('span',{textContent:b.pct>=100?'អានចប់':b.pct?`បានអាន ${kh(b.pct)}%`:'មិនទាន់អាន'}),...(b.id===GUIDE?[]:[del])));
+    const upd=el('button',{innerHTML:'<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11a8 8 0 0 0-14.5-4L3 9.500M3 4v5.500h5.500M4 13a8 8 0 0 0 14.500 4l2.500-2.500M21 20v-5.500h-5.500"/></svg>',title:'ដាក់កំណែថ្មីនៃសៀវភៅនេះ',onclick:()=>{newFor=b.id;$('new-file').click()}});upd.setAttribute('aria-label',`ដាក់កំណែថ្មីនៃ ${b.title}`);
+    const li=el('li',{},go,el('span',{className:'by',textContent:b.author||''}),el('div',{className:'ft'},el('span',{textContent:b.pct>=100?'អានចប់':b.pct?`បានអាន ${kh(b.pct)}%`:'មិនទាន់អាន'}),...(b.id===GUIDE?[]:[upd,del])));
     li.dataset.id=b.id;li.style.setProperty('--i',Math.min(i,12));return li;
   }));
   if(enter||still()||!was.size)return;
@@ -419,29 +441,42 @@ function shelf(enter){
     if(!a)li.animate([{opacity:0,transform:'scale(.6)'},{}],o);else if(a.left!==z.left||a.top!==z.top)li.animate([{transform:`translate(${a.left-z.left}px,${a.top-z.top}px)`},{}],o)}
 }
 async function removeBook(b){
+  if(b.notes?.length){ // notes go with the book, so say so first
+    const how=await ask('លុបសៀវភៅដែលមានចំណាំ?',[`«${b.title}»`,`សៀវភៅនេះមានចំណាំ ${kh(b.notes.length)}។ បើលុបសៀវភៅ ចំណាំទាំងនេះនឹងត្រូវលុបជាមួយដែរ។`],[['save','បម្រុងចំណាំជាឯកសារសិន'],['drop','លុបសៀវភៅ និងចំណាំ'],[null,'បោះបង់']]);
+    if(!how)return;if(how==='save'){await saveNotes([b]);return removeBook(b)}
+  }
   const buf=await getFile(b.id).catch(()=>null);await dropBook(b.id);
   const li=[...$('grid').children].find(l=>l.dataset.id===b.id);if(li&&!still())await li.animate([{},{opacity:0,transform:'scale(.5) rotate(-6deg)'}],{duration:220,easing:'ease-in'}).finished.catch(()=>{});
   shelf();
   toast(`បានលុប «${b.title.slice(0,40)}»`,'យកមកវិញ',async()=>{if(buf)await saveFile(b.id,buf);await saveBook(b);shelf()});
 }
-async function addFiles(list){
-  let last,ok=0;
+async function addFiles(list,target){ // target: the book on the shelf that this file replaces
+  const notesFile=list.find(f=>/\.json$/i.test(f.name));if(notesFile){loadNotes(notesFile);list=list.filter(f=>!/\.json$/i.test(f.name));if(!list.length)return}
+  let last,ok=0,said='';
   for(const f of list){
     toast(`កំពុងបើក ${f.name}…`);
     try{
       const buf=await f.arrayBuffer(),ep=await parseEpub(unzip(buf));
       const dig=new Uint8Array(await crypto.subtle.digest('SHA-1',buf)),id=[...dig].map(x=>x.toString(16).padStart(2,'0')).join('');
-      if(!mem.books.has(id)){
+      if(target===id){toast('នេះជាឯកសារដដែល មិនមានអ្វីត្រូវប្តូរទេ។');continue}
+      let rec=mem.books.get(id);const known=!!rec;
+      if(!known){
         let cv=null;if(ep.cover&&ep.files.has(ep.cover))try{cv=new Blob([await ep.files.get(ep.cover).read()],{type:ep.types.get(ep.cover)})}catch{}
-        const kept=await saveFile(id,buf);
-        if(kept)await saveBook({id,title:ep.title,author:ep.author,cover:cv,added:Date.now(),pct:0,pos:null,marks:[]});
-        else mem.books.set(id,{id,title:ep.title,author:ep.author,cover:cv,added:Date.now(),pct:0,pos:null,marks:[],temp:true});
+        rec={id,uid:ep.uid,title:ep.title,author:ep.author,cover:cv,added:Date.now(),pct:0,pos:null,marks:[],notes:[]};
       }
-      last=id;ok++;$('toast').hidden=true;
-    }catch(e){console.error(e);toast(e instanceof Bad?`${f.name}៖ ${e.message}`:`បើក ${f.name} មិនបាន។ ឯកសារអាចខូច ឬមិនមែនជា EPUB។`);if(list.length>1)await new Promise(r=>setTimeout(r,1800))}
+      const twin=target?mem.books.get(target):!known&&byTime().find(b=>b.id!==GUIDE&&sameBook(b,rec));
+      let how='apart';
+      if(twin&&!target){$('toast').hidden=true;how=await ask('មានសៀវភៅនេះលើធ្នើរួចហើយ',[`«${twin.title}»`,`ឯកសារថ្មីខុសពីឯកសារចាស់។ បើវាជាកំណែថ្មីនៃសៀវភៅដដែល ខ្ញុំអាចផ្ទេរ${twin.notes?.length?`ចំណាំ ${kh(twin.notes.length)} និង`:''}កន្លែងអានទៅវា។`],[['up','ធ្វើបច្ចុប្បន្នភាពសៀវភៅចាស់'],['apart','ទុកជាសៀវភៅដាច់ដោយឡែក'],[null,'បោះបង់']]);if(!how)continue}
+      if(twin&&(target||how==='up')){said=await update(twin,rec,known?null:buf,ep);if(!said)continue}
+      else if(!known){
+        if(await saveFile(id,buf))await saveBook(rec);else mem.books.set(id,{...rec,temp:true});
+        said=await fromWaiting(mem.books.get(id),ep);
+      }
+      last=id;ok++;if(!said)$('toast').hidden=true;navigator.storage?.persist?.().catch(()=>{});
+    }catch(e){console.error(e);$('ask').hidden=true;toast(e instanceof Bad?`${f.name}៖ ${e.message}`:`បើក ${f.name} មិនបាន។ ឯកសារអាចខូច ឬមិនមែនជា EPUB។`);if(list.length>1)await new Promise(r=>setTimeout(r,1800))}
   }
-  if(!ok)return;
-  if(ok===1&&list.length===1){await openBook(last);if(mem.books.get(last)?.temp)toast('Browser នេះមិនអាចរក្សាសៀវភៅទុកបានទេ។ អ្នកត្រូវបើកឯកសារម្តងទៀតលើកក្រោយ។')}
+  if(!ok){if(/^កំពុងបើក/.test($('toast-t').textContent))$('toast').hidden=true;return}
+  if(ok===1&&list.length===1){await openBook(last);if(said)toast(...said);else if(mem.books.get(last)?.temp)toast('Browser នេះមិនអាចរក្សាសៀវភៅទុកបានទេ។ អ្នកត្រូវបើកឯកសារម្តងទៀតលើកក្រោយ។')}
   else{if(!$('reader').hidden)closeBook();shelf();toast(`បានបន្ថែមសៀវភៅ ${kh(ok)} ក្បាល`)}
 }
 $('open-btn').onclick=()=>$('open-file').click();
@@ -506,21 +541,21 @@ async function css(E,text,base,deep=0){
 }
 function sheet(E,path,deep){if(!E.css.has(path))E.css.set(path,E.text(path).then(t=>css(E,t||'',path,deep)).catch(()=>''));return E.css.get(path)}
 
+function clean(body){
+  if(window.DOMPurify?.isSupported){
+    const str=new XMLSerializer().serializeToString(body).replace(/<(\/?)[\w]+:(svg|image|math)\b/g,'<$1$2');
+    return DOMPurify.sanitize('<html><head></head>'+str+'</html>',{WHOLE_DOCUMENT:true,RETURN_DOM:true,SANITIZE_DOM:false,FORBID_TAGS:['style','form','input','button','textarea','select','dialog'],FORBID_ATTR:['autofocus','popover']});
+  }
+  const html=document.createElement('html'),b=document.createElement('body');html.append(b); // the sanitizer did not load: show the words only
+  for(const x of body.querySelectorAll('h1,h2,h3,h4,p,li'))b.append(el(/^h/.test(x.localName)?'h2':'p',{textContent:x.textContent}));
+  if(!b.childNodes.length)b.append(el('p',{textContent:body.textContent}));return html;
+}
 async function draw(E,s){
   const path=E.spine[s],src=page(await E.text(path)),body=tags(src,'body')[0]||src.documentElement;
   let style='';
   for(const n of [...src.querySelectorAll('link,style')])if(n.localName==='style')style+=await css(E,n.textContent,path);
     else if(/stylesheet/i.test(n.getAttribute('rel')||'')&&!/alternate/i.test(n.getAttribute('rel'))){const p=join(path,n.getAttribute('href')||'').path;if(E.files.has(p))style+=await sheet(E,p,0)}
-  let html;
-  if(window.DOMPurify?.isSupported){
-    const str=new XMLSerializer().serializeToString(body).replace(/<(\/?)[\w]+:(svg|image|math)\b/g,'<$1$2');
-    html=DOMPurify.sanitize('<html><head></head>'+str+'</html>',{WHOLE_DOCUMENT:true,RETURN_DOM:true,SANITIZE_DOM:false,FORBID_TAGS:['style','form','input','button','textarea','select','dialog'],FORBID_ATTR:['autofocus','popover']});
-    html=document.importNode(html,true);html.querySelector('head')?.remove();
-  }else{ // the sanitizer did not load: show the words only
-    html=document.createElement('html');const b=document.createElement('body');html.append(b);
-    for(const x of body.querySelectorAll('h1,h2,h3,h4,p,li'))b.append(el(/^h/.test(x.localName)?'h2':'p',{textContent:x.textContent}));
-    if(!b.childNodes.length)b.append(el('p',{textContent:body.textContent}));
-  }
+  const html=document.importNode(clean(body),true);html.querySelector('head')?.remove();
   if(E.lang&&!html.lang)html.lang=E.lang;
   for(const n of html.querySelectorAll('[style]'))n.setAttribute('style',scale(n.getAttribute('style')));
   await Promise.all([...html.querySelectorAll('img,image,video[src],audio[src],source[src]')].map(async im=>{
@@ -809,10 +844,16 @@ function ink(){ // colour the noted text: wrap each piece of text in <s-n>
   const b=root.querySelector('body');if(!b||!bk)return;
   const old=b.querySelectorAll('s-n'),mine=bk.notes.filter(n=>n.s===shown);if(!old.length&&!mine.length)return;
   for(const n of old)n.replaceWith(...n.childNodes);if(old.length)b.normalize();
-  for(const n of mine)for(const[i,x]of textMap(b).nodes){
+  let whole=null;const t0=textMap(b).t;
+  for(const n of mine){
+    const q=strip(n.text).n;
+    if(strip(t0.slice(n.a,n.b)).n!==q){ // the chapter's text moved: find the words again, or leave the note uncoloured
+      whole??=[{...strip(t0),path:''}];const k=window.DOMPurify&&locate(whole,{q,pre:'',post:'',path:'',g:n.a/Math.max(1,t0.length)});if(!k?.exact)continue;n.a=k.a;n.b=k.b}
+    for(const[i,x]of textMap(b).nodes){
     const a=Math.max(n.a-i,0),z=Math.min(n.b-i,x.length);if(z<=a||!x.data.slice(a,z).trim()||x.parentElement.closest('svg,math'))continue;
     let y=x;if(z<y.length)y.splitText(z);if(a)y=y.splitText(a);
     const m=el('s-n');m.setAttribute('c',n.c);m.dataset.id=n.id;if(n.note)m.setAttribute('note','');y.replaceWith(m);m.append(y);
+    }
   }
   stamp++;
 }
@@ -930,13 +971,15 @@ function openNote(n,m='view'){
   const box=$('note');note=n;mode=m;before=m==='edit'?{c:n.c,note:n.note}:null;box.hidden=false;box.dataset.mode=m;box.scrollTop=0;
   $('note-h').textContent=m==='new'?'ចំណាំថ្មី':m==='view'?'ចំណាំ':n.note?'កែចំណាំ':'បន្ថែមចំណាំ';box.setAttribute('aria-label',$('note-h').textContent);
   $('note-q').textContent=n.text;$('note-v').textContent=n.note||'មានតែពណ៌ មិនទាន់មានចំណាំទេ។';$('note-v').classList.toggle('none',!n.note);$('note-edit').textContent=n.note?'កែ':'បន្ថែមចំណាំ';$('note-t').value=n.note;tint();
+  $('note-w').hidden=!n.check&&n.s>=0;$('note-wb').hidden=!n.check;$('note-ws').textContent=n.s<0?'អត្ថបទនេះលែងមានក្នុងកំណែថ្មីនៃសៀវភៅ។ ចំណាំនៅរក្សាទុកដដែល។':n.was?`អត្ថបទបានប្តូរក្នុងកំណែថ្មី។ ពីមុន៖ «${n.was}»`:'សូមពិនិត្យថាចំណាំនេះនៅត្រូវកន្លែង។';
   if(m==='view')$('note-t').blur();else{const t=$('note-t');t.focus({preventScroll:true});t.setSelectionRange(t.value.length,t.value.length)}
 }
 function tint(){$('note').dataset.c=note.c;for(const b of $('note').querySelectorAll('.dot'))b.setAttribute('aria-pressed',b.dataset.c===note.c)}
-function closeNote(){if(!note)return;const n=note;note=null;$('note').hidden=true;$('note-t').blur();if(mode==='view')return;n.note=n.note.trim();if(bk)keep()}
+function closeNote(){if(!note)return;const n=note;note=null;$('note').hidden=true;$('note-t').blur();if(mode==='view')return;n.note=n.note.trim();n.mod=Date.now();if(bk)keep()}
 let noteT;$('note-t').oninput=e=>{if(!note)return;note.note=e.target.value;clearTimeout(noteT);const b=bk;noteT=setTimeout(()=>saveBook(b),300)};
 for(const b of $('note').querySelectorAll('.dot'))b.onclick=()=>{note.c=b.dataset.c;store.set('sastra-ink',note.c);tint();keep()};
 $('note-x').onclick=closeNote;
+$('note-wb').onclick=()=>{delete note.check;delete note.was;keep();openNote(note)};
 $('note-edit').onclick=()=>openNote(note,'edit');
 $('note-ok').onclick=()=>{const n=note,back=mode==='edit';closeNote();if(back)openNote(n)};
 $('note-no').onclick=()=>{ // leave everything as it was
@@ -951,9 +994,10 @@ function cut(n){const b=bk;b.notes=b.notes.filter(x=>x!==n);keep();toast('បា
 $('copy-all').onclick=()=>copy(`${bk.title}\n\n`+bk.notes.map(asText).join('\n\n'));
 function notes(){
   $('no-notes').hidden=!!bk.notes.length;$('copy-all').hidden=!bk.notes.length;$('tab-notes').textContent='ចំណាំ'+(bk.notes.length?` ${kh(bk.notes.length)}`:'');
-  $('notes').replaceChildren(...bk.notes.map(n=>{
-    const g=el('button',{className:'nt',onclick:()=>{leap(n.s,0,{at:n.a,id:n.id});if(innerWidth<900)panel()}},el('q',{textContent:n.text}),...(n.note?[el('em',{textContent:n.note})]:[]),el('small',{textContent:n.chap}));g.dataset.c=n.c;
-    const x=el('button',{className:'x',innerHTML:trash,onclick:()=>{if(note===n)closeNote();cut(n)}});x.setAttribute('aria-label','លុបចំណាំ');return el('li',{},g,x)}));
+  const here=bk.notes.filter(n=>n.s>=0),gone=bk.notes.filter(n=>n.s<0),row=n=>{
+    const g=el('button',{className:'nt',onclick:()=>{if(n.s<0||n.check)openNote(n);if(n.s>=0)leap(n.s,0,{at:n.a,id:n.id});if(innerWidth<900)panel()}},...(n.check?[el('span',{className:'flag',textContent:'សូមពិនិត្យ'})]:[]),el('q',{textContent:n.text}),...(n.note?[el('em',{textContent:n.note})]:[]),el('small',{textContent:n.chap}));g.dataset.c=n.c;
+    const x=el('button',{className:'x',innerHTML:trash,onclick:()=>{if(note===n)closeNote();cut(n)}});x.setAttribute('aria-label','លុបចំណាំ');return el('li',{},g,x)};
+  $('notes').replaceChildren(...here.map(row));$('lost').replaceChildren(...gone.map(row));$('w-lost').hidden=!gone.length;$('keep-one').hidden=!bk.notes.length;
 }
 function tab(n){for(const k of['toc','notes']){$('w-'+k).hidden=k!==n;$('tab-'+k).setAttribute('aria-selected',k===n)}}
 $('tab-toc').onclick=()=>tab('toc');$('tab-notes').onclick=()=>tab('notes');
@@ -1088,6 +1132,154 @@ async function search(){
     $('hits').append(...rows);
   }
   $('q-note').textContent=n>=300?'បង្ហាញ ៣០០ លទ្ធផលដំបូង':n?`រកឃើញ ${kh(n)} កន្លែង`:`រកមិនឃើញ «${q}» ក្នុងសៀវភៅនេះទេ។`;
+}
+
+/* ---------- carrying notes to a new version of a book, and to another device ----------
+   A note is found again by its own words and the words around it, not by its place, so it survives moved text and chapters. */
+const bare=/[\s\u200b-\u200d\u00ad\u2060\ufeff]/;
+function strip(raw){const n=[],map=[];for(let i=0;i<raw.length;i++)if(!bare.test(raw[i])){n.push(raw[i]);map.push(i)}return{raw,n:n.join(''),map}}
+const sameBook=(a,b)=>!!a.uid&&a.uid===b.uid||strip(a.title).n.toLowerCase()===strip(b.title).n.toLowerCase()&&(!a.author||!b.author||strip(a.author).n===strip(b.author).n);
+async function textsOf(E,say){ // every chapter as the reader shows it, without spaces
+  const T=[];let at=0;
+  for(let s=0;s<E.spine.length;s++){
+    let t='';try{const d=page(await E.text(E.spine[s]));t=clean(tags(d,'body')[0]||d.documentElement).querySelector('body')?.textContent||''}catch{}
+    const c={...strip(t),path:E.spine[s],at};at+=c.n.length;T.push(c);if(s%8===7){say?.((s+1)/E.spine.length);await new Promise(r=>setTimeout(r))}
+  }
+  T.total=Math.max(1,at);return T;
+}
+function closest(q,r){ // the part of r most like q (edit distance, free ends)
+  const N=r.length;let d=new Int32Array(N+1),st=Int32Array.from({length:N+1},(_,j)=>j);
+  for(let i=1;i<=q.length;i++){const e=new Int32Array(N+1),f=new Int32Array(N+1);e[0]=i;
+    for(let j=1;j<=N;j++){const a=d[j-1]+(q[i-1]===r[j-1]?0:1),b=d[j]+1,c=e[j-1]+1;if(a<=b&&a<=c){e[j]=a;f[j]=st[j-1]}else if(b<=c){e[j]=b;f[j]=st[j]}else{e[j]=c;f[j]=f[j-1]}}d=e;st=f}
+  let j=0;for(let k=1;k<=N;k++)if(d[k]<d[j])j=k;return{a:st[j],b:j,d:d[j]};
+}
+function locate(T,k){ // k: q the words, pre and post around them, path and g (0..1) where they were
+  const{q,pre,post}=k;if(!q)return null;const total=T.total||T[0].n.length||1,len=q.length;
+  const back=(s,x,y,sure,exact)=>{const c=T[s];let a=c.map[x],b=c.map[y-1]+1;
+    if(!exact){while(a>0&&(/[\p{M}\u17d2]/u.test(c.raw[a])||c.raw[a-1]==='\u17d2'))a--;while(b<c.raw.length&&(/[\p{M}\u17d2]/u.test(c.raw[b])||c.raw[b-1]==='\u17d2'))b++}
+    return{s,a,b,sure,exact,x,text:c.raw.slice(a,b).trim().replace(/\s+/g,' ')}};
+  const around=(n,i,j)=>{let u=0,v=0;while(u<pre.length&&n[i-1-u]===pre[pre.length-1-u])u++;while(v<post.length&&n[j+v]===post[v])v++;return u+v};
+  const bias=(s,x)=>(k.path&&T[s].path===k.path?2:0)-(k.g>=0?Math.abs(((T[s].at||0)+x)/total-k.g)*6:0);
+  let best=null,count=0;
+  T.forEach((c,s)=>{for(let i=c.n.indexOf(q);i>=0&&count<4000;i=c.n.indexOf(q,i+1)){count++;const w=around(c.n,i,i+len),z=w+bias(s,i);if(!best||z>best.z)best={s,i,w,z}}});
+  if(best){const full=pre.length+post.length;return back(best.s,best.i,best.i+len,best.w>=8||full>0&&best.w===full||count===1&&(len>=12||best.w>=4),true)}
+  // not word for word: let small pieces of the text vote for a place, then compare there
+  const all=pre+q+post,g=len>=24?8:5;if(all.length<12)return null;
+  const votes=new Map,hop=Math.max(1,Math.floor(all.length/90));
+  for(let o=0;o+g<=all.length;o+=hop){const w=all.slice(o,o+g);T.forEach((c,s)=>{let m=0;for(let i=c.n.indexOf(w);i>=0&&m<12;i=c.n.indexOf(w,i+1),m++){const key=s+':'+Math.round((i-o)/24);votes.set(key,(votes.get(key)||0)+1)}})}
+  const tops=[...votes].sort((a,b)=>b[1]-a[1]).slice(0,len<250?60:8).map(([key])=>key.split(':').map(Number));let hit=null;
+  for(const[s,bin]of tops){
+    const c=T[s].n,room=30+Math.round(Math.min(len,900)*.4),from=Math.max(0,bin*24+pre.length-room);let x,y,like;
+    if(len>600){const h=closest(q.slice(0,300),c.slice(from,from+300+2*room)),f2=Math.max(0,from+len-300),t=closest(q.slice(-300),c.slice(f2,f2+300+2*room));x=from+h.a;y=f2+t.b;like=1-(h.d+t.d)/600}
+    else{const h=closest(q,c.slice(from,from+len+2*room));x=from+h.a;y=from+h.b;like=1-h.d/len}
+    if(y<=x)continue;const z=like+Math.min(.25,around(c,x,y)/100)+bias(s,x)/40;if(!hit||z>hit.z)hit={s,x,y,like,z,w:around(c,x,y)};
+  }
+  if(hit&&len>=6&&(hit.like>=.62||hit.like>=.45&&hit.w>=16))return back(hit.s,hit.x,hit.y,false,false);
+  const p=pre.slice(-14),f=post.slice(0,14);if(p.length+f.length>=20) // rewritten, but standing between the same neighbours
+    for(const s of T.map((_,i)=>i).sort((a,b)=>bias(b,0)-bias(a,0))){const c=T[s].n,i=c.indexOf(p);if(i<0)continue;const x=i+p.length,y=c.indexOf(f,x);if(y-x>=2&&y-x<=3*len+40)return back(s,x,y,false,false)}
+  return null;
+}
+const keyAt=(T,s,x,y)=>{const c=T[s];return{q:c.n.slice(x,y),pre:c.n.slice(Math.max(0,x-40),x),post:c.n.slice(y,y+40),path:c.path,g:(c.at+x)/T.total}};
+const spotKey=(T,p)=>{if(!T?.[p.s]?.n)return null;const x=Math.min(T[p.s].n.length-1,Math.round((p.f||0)*T[p.s].n.length));const k=keyAt(T,p.s,x,x+60);
+  k.near=[-250,250,-700,700,-1500,1500].map(d=>x+d).filter(y=>y>=0&&y<T[p.s].n.length-30).map(y=>keyAt(T,p.s,y,y+60));return k}; // the page itself may be rewritten, so remember its neighbours too
+async function pack(b,say){ // a book's notes with what is needed to find them again
+  let T=null;try{T=await textsOf(await parseEpub(b.id===GUIDE?guide():unzip(await getFile(b.id))),say)}catch(e){console.warn(e)}
+  const under=(m,v)=>{let lo=0,hi=m.length;while(lo<hi){const k=lo+hi>>1;if(m[k]<v)lo=k+1;else hi=k}return lo};
+  const notes=(b.notes||[]).map(n=>{const q=strip(n.text).n,c=T?.[n.s];let k=n.k||{q,pre:'',post:'',path:'',g:-1};if(c){const x=under(c.map,n.a),y=under(c.map,n.b);if(c.n.slice(x,y)===q)k=keyAt(T,n.s,x,y)}return{...n,k}});
+  return{id:b.id,uid:b.uid||'',title:b.title,author:b.author||'',pct:b.pct||0,pos:b.pos?{...b.pos,k:spotKey(T,b.pos)}:null,marks:(b.marks||[]).map(m=>({...m,k:spotKey(T,m)})),notes};
+}
+function migrate(P,T,E){
+  const label=s=>E.toc.filter(t=>t.s<=s).at(-1)?.label||'',out={notes:[],marks:[],pos:null,pct:0,ok:0,check:0,lost:0};
+  for(const{k,...n}of P.notes){
+    const r=locate(T,k);
+    if(!r){out.lost++;out.notes.push({...n,s:-1,a:0,b:0,k});continue} // k stays, so a later version can bring it back
+    const m={...n,s:r.s,a:r.a,b:r.b,text:r.text,chap:label(r.s)||n.chap};
+    if(r.sure&&n.s>=0&&n.check){out.check++}else if(r.sure){delete m.check;delete m.was;out.ok++}else{m.check=true;if(!r.exact)m.was=n.was||n.text;else delete m.was;out.check++}
+    out.notes.push(m);
+  }
+  const spot=p=>{const main=p.k&&locate(T,p.k),r=main?.exact&&main.sure?main:(p.k?.near||[]).map(k=>locate(T,k)).find(q=>q?.exact&&q.sure)||main;if(r)return{s:r.s,f:Math.min(.9999,r.x/Math.max(1,T[r.s].n.length))};
+    if(p.k?.g>=0){const x=p.k.g*T.total;let s=T.length-1;while(s&&T[s].at>x)s--;return{s,f:clamp((x-T[s].at)/Math.max(1,T[s].n.length),0,.9999)}}return{s:clamp(p.s|0,0,T.length-1),f:0}};
+  for(const{k,...m}of P.marks){const p=spot({...m,k});out.marks.push({...m,...p,chap:label(p.s)||m.chap})}
+  if(P.pos){out.pos=spot(P.pos);out.pct=P.pct>=100?100:Math.floor((E.cum[out.pos.s]+E.sizes[out.pos.s]*out.pos.f)/E.cum.at(-1)*100)}
+  return out;
+}
+function blend(b,m){ // add carried notes to a book that may have its own
+  const notes=[...(b.notes||[])].map(n=>({...n})),when=n=>n.mod||n.at||0;
+  for(const n of m.notes){
+    const i=notes.findIndex(x=>x.id===n.id);if(i>=0){if(when(n)>when(notes[i]))notes[i]=n;continue}
+    const e=n.s>=0&&notes.find(x=>x.s===n.s&&x.a===n.a&&x.b===n.b);if(!e)notes.push(n);else if(n.note&&!e.note.includes(n.note))e.note=[e.note,n.note].filter(Boolean).join('\n');
+  }
+  const marks=[...(b.marks||[])];for(const k of m.marks)if(!marks.some(x=>x.s===k.s&&Math.abs(x.f-k.f)<.002))marks.push(k);
+  notes.sort((x,y)=>x.s-y.s||x.a-y.a);marks.sort((x,y)=>x.s-y.s||x.f-y.f);
+  const own=b.pos&&(b.pct||0)>=m.pct;return{...b,notes,marks,pos:own?b.pos:m.pos||b.pos,pct:own?b.pct:m.pos?m.pct:b.pct||0};
+}
+let askDone=null;
+function ask(title,lines,buttons){ // resolves with the value of the button pressed, null for Escape
+  askDone?.(null);$('ask-h').textContent=title;$('ask-t').replaceChildren(...lines.map(l=>typeof l==='string'?el('p',{textContent:l}):l));$('ask').hidden=false;
+  return new Promise(done=>{const end=v=>{askDone=null;$('ask').hidden=true;done(v)};askDone=buttons.length?end:null;
+    $('ask-b').replaceChildren(...buttons.map(([v,t],i)=>el('button',{textContent:t,className:i?'':'main',onclick:()=>end(v)})));$('ask-b').firstChild?.focus({preventScroll:true})});
+}
+addEventListener('keydown',e=>{if($('ask').hidden)return;if(e.key==='Escape')askDone?.(null);if(e.key!=='Tab'&&e.key!=='Enter'&&e.key!==' ')e.preventDefault();e.stopImmediatePropagation()},true);
+const wait_=t=>{const p=el('p',{textContent:'០%'});ask(t,[p],[]);return(a,b)=>x=>p.textContent=kh(Math.round((a+(b-a)*x)*100))+'%'};
+const tally=r=>{const row=(n,t)=>n?[el('li',{},el('b',{textContent:kh(n)}),el('span',{textContent:t}))]:[];return el('ul',{},...row(r.ok,'ផ្ទេរបានត្រឹមត្រូវ'),...row(r.check,'ផ្ទេរបាន តែសូមពិនិត្យ ព្រោះអត្ថបទបានប្តូរ'),...row(r.lost,'រកកន្លែងមិនឃើញ តែនៅរក្សាក្នុងបញ្ជីចំណាំ'))};
+async function update(old,rec,buf,E){ // returns the message to show, or '' when cancelled
+  const say=wait_('កំពុងផ្ទេរចំណាំ'),P=await pack(old,say(0,.5)),T=await textsOf(E,say(.5,1)),r=migrate(P,T,E),next=blend(rec,r);$('ask').hidden=true;
+  next.opened=Date.now();let how='swap';
+  if(P.notes.length)how=await ask('ត្រួតពិនិត្យការផ្ទេរចំណាំ',[`«${next.title}»`,tally(r)],[['swap','ជំនួសកំណែចាស់'],['both','ទុកទាំងកំណែចាស់ និងថ្មី'],[null,'បោះបង់']]);
+  if(!how)return'';
+  const kept=!buf||await saveFile(rec.id,buf),wrote=kept&&await saveBook(next);
+  if(!wrote){mem.books.set(rec.id,{...next,temp:true});return['កន្លែងផ្ទុកមិនគ្រប់គ្រាន់ ដូច្នេះកំណែចាស់នៅរក្សាទុកដដែល។']}
+  if(how==='both')return['បានផ្ទេរចំណាំ។ កំណែចាស់នៅលើធ្នើដដែល។'];
+  const oldBuf=await getFile(old.id).catch(()=>null);await dropBook(old.id);
+  return['បានធ្វើបច្ចុប្បន្នភាពសៀវភៅ','យកកំណែចាស់មកវិញ',async()=>{if(!$('reader').hidden)closeBook();if(oldBuf)await saveFile(old.id,oldBuf);await saveBook(old);if(buf)await dropBook(rec.id);else await saveBook(rec);shelf()}];
+}
+let newFor=null;$('new-file').onchange=e=>{const f=e.target.files[0];e.target.value='';if(f&&newFor)addFiles([f],newFor)};
+
+/* the backup file */
+let dl=null;window.claude?.use?.('downloads').then(x=>dl=x,()=>{});
+async function saveNotes(list){
+  const books=list.filter(b=>b.notes?.length||b.marks?.length||b.pos&&b.id!==GUIDE);if(!books.length){toast('មិនទាន់មានចំណាំសម្រាប់បម្រុងទេ។');return}
+  const say=wait_('កំពុងរៀបចំឯកសារបម្រុង'),out=[];for(let i=0;i<books.length;i++)out.push(await pack(books[i],say(i/books.length,(i+1)/books.length)));$('ask').hidden=true;
+  const n=out.reduce((x,b)=>x+b.notes.length,0),d=new Date,pad=x=>String(x).padStart(2,'0'),name=`sastra-notes-${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}.json`,data=JSON.stringify({app:'sastra',v:1,at:Date.now(),books:out},null,1);
+  // the last press is a fresh one, because browsers only save a file right after a press
+  if(!await ask('ឯកសារបម្រុងរួចរាល់',[`សៀវភៅ ${kh(out.length)} ក្បាល ចំណាំ ${kh(n)}។ ឯកសារនេះមានចំណាំ និងកន្លែងអាន តែមិនមានសៀវភៅទេ។`],[[1,'រក្សាទុកឯកសារ'],[null,'បោះបង់']]))return;
+  if(dl){try{await dl.save({filename:name,data});toast('បានរក្សាទុកឯកសារបម្រុង')}catch(e){if(e?.code!=='declined')copyBackup(data)}}
+  else if(window.claude)copyBackup(data);
+  else{const u=URL.createObjectURL(new Blob([data],{type:'application/json'})),a=el('a',{href:u,download:name});document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),6e4);toast(`កំពុងរក្សាទុក ${name}`)}
+}
+async function copyBackup(t){if(await ask('រក្សាទុកជាឯកសារមិនបានទីនេះ',['ខ្ញុំអាចចម្លងចំណាំទាំងអស់ជំនួស។ សូមបិទភ្ជាប់វាក្នុងកម្មវិធីកំណត់ចំណាំ រួចរក្សាទុកជាឯកសារ .json។'],[[1,'ចម្លង'],[null,'បិទ']]))copy(t)}
+const menu=on=>{$('menu').hidden=!on;$('menu-btn').setAttribute('aria-expanded',!!on)};
+$('menu-btn').onclick=()=>menu($('menu').hidden);$('menu').addEventListener('click',e=>{if(e.target.closest('button'))menu()});
+addEventListener('pointerdown',e=>{if(!$('menu').hidden&&!e.target.closest('#menu,#menu-btn'))menu()},true);
+addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('menu').hidden){menu();$('menu-btn').focus()}});
+$('keep-btn').onclick=()=>saveNotes(byTime());$('keep-one').onclick=()=>{closeNote();saveNotes([bk])};
+$('load-btn').onclick=()=>$('load-file').click();$('load-file').onchange=e=>{const f=e.target.files[0];e.target.value='';if(f)loadNotes(f)};
+function tidyPack(b){ // a file can hold anything: keep only the shapes this reader writes
+  const str=(x,m=20000)=>typeof x==='string'?x.slice(0,m):'',num=(x,d=0)=>Number.isFinite(x)?x:d,key=(k,deep)=>k&&typeof k==='object'?{...(!deep&&Array.isArray(k.near)?{near:k.near.slice(0,6).map(x=>key(x,1)).filter(Boolean)}:{}),q:str(k.q,60000),pre:str(k.pre,60),post:str(k.post,60),path:str(k.path,500),g:num(k.g,-1)}:null,arr=x=>Array.isArray(x)?x.slice(0,20000):[];
+  if(!b||typeof b!=='object'||!str(b.title))return null;const spot=p=>({s:Math.max(0,num(p.s)|0),f:clamp(num(p.f),0,1),k:key(p.k)});
+  return{id:str(b.id,60),uid:str(b.uid,300),title:str(b.title,500),author:str(b.author,500),pct:clamp(num(b.pct),0,100),pos:b.pos&&typeof b.pos==='object'?spot(b.pos):null,
+    marks:arr(b.marks).filter(m=>m&&typeof m==='object').map(m=>({...spot(m),chap:str(m.chap,300),text:str(m.text,300),at:num(m.at)})),
+    notes:arr(b.notes).filter(n=>n&&str(n.text)).map(n=>({id:/^[a-z0-9]{4,40}$/.test(n.id)?n.id:Date.now().toString(36)+Math.random().toString(36).slice(2,8),s:Math.max(-1,num(n.s)|0),a:Math.max(0,num(n.a)|0),b:Math.max(0,num(n.b)|0),text:str(n.text,60000),c:['y','g','b','p'].includes(n.c)?n.c:'y',note:str(n.note),chap:str(n.chap,300),at:num(n.at),mod:num(n.mod),...(n.check?{check:true}:{}),...(n.was?{was:str(n.was,60000)}:{}),k:key(n.k)||{q:strip(str(n.text,60000)).n,pre:'',post:'',path:'',g:-1}}))};
+}
+async function bring(b,P,E,say){ // put packed notes into a book on the shelf
+  let m;if(P.id===b.id&&b.id!==GUIDE){const bare_=({k,...x})=>x;m={notes:P.notes.map(n=>n.s<0?n:bare_(n)),marks:P.marks.map(bare_),pos:P.pos&&bare_(P.pos),pct:P.pct,ok:P.notes.length,check:0,lost:0}}
+  else{E??=await parseEpub(b.id===GUIDE?guide():unzip(await getFile(b.id)));m=migrate(P,await textsOf(E,say),E)}
+  const next=blend(b,m);if(b.temp)mem.books.set(b.id,next);else await saveBook(next);return m;
+}
+async function loadNotes(file){
+  let list;try{const j=JSON.parse(await file.text());if(j?.app!=='sastra'||!Array.isArray(j.books))throw 0;list=j.books.slice(0,5000).map(tidyPack).filter(Boolean)}catch{toast('ឯកសារនេះមិនមែនជាឯកសារបម្រុងរបស់សាស្ត្រាទេ។');return}
+  const say=wait_('កំពុងស្តារចំណាំ'),sum={ok:0,check:0,lost:0},later=[];
+  for(let i=0;i<list.length;i++){const P=list[i],b=mem.books.get(P.id)||(P.id!==GUIDE&&byTime().find(x=>x.id!==GUIDE&&sameBook(x,P)));
+    if(!b){later.push(P);continue}try{const r=await bring(b,P,null,say(i/list.length,(i+1)/list.length));for(const k in sum)sum[k]+=r[k]}catch(e){console.error(e);later.push(P)}}
+  if(later.length){const w=(await waiting()).filter(x=>!later.some(l=>l.id===x.id));if(!await saveFile('wait',[...w,...later]))console.warn('kept in memory only')}
+  $('ask').hidden=true;shelf();
+  await ask('ស្តារចំណាំរួចហើយ',[sum.ok+sum.check+sum.lost?tally(sum):'គ្មានចំណាំថ្មីសម្រាប់សៀវភៅលើធ្នើទេ។',...(later.length?[`សៀវភៅ ${kh(later.length)} ក្បាលមិនទាន់មានលើធ្នើ។ ចំណាំរបស់វារង់ចាំរួចហើយ ហើយនឹងចូលដោយស្វ័យប្រវត្តិពេលអ្នកបើកសៀវភៅនោះ៖`,later.slice(0,6).map(l=>`«${l.title}»`).join(', ')+(later.length>6?'…':'')]:[])],[[1,'យល់ព្រម']]);
+}
+const waiting=async()=>{const w=await getFile('wait').catch(()=>null);return Array.isArray(w)?w:[]};
+async function fromWaiting(b,E){ // notes that came in before their book did
+  const w=await waiting(),P=w.find(x=>x.id===b.id)||w.find(x=>x.id!==GUIDE&&sameBook(x,b));if(!P)return'';
+  const r=await bring(b,P,E);await saveFile('wait',w.filter(x=>x!==P));const n=r.ok+r.check+r.lost;
+  return n?[`បានដាក់ចំណាំ ${kh(n)} ចូលសៀវភៅនេះវិញ`+(r.check+r.lost?`។ ${kh(r.check+r.lost)} ត្រូវពិនិត្យ`:'')]:'';
 }
 
 /* ---------- start ---------- */
